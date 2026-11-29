@@ -47,6 +47,10 @@ def main() -> None:
     body_without_signup = readme.replace(data["signup_utm"], "")
     if "utm_" in body_without_signup:
         missing.append("README has a UTM code outside the signup link")
+    if data.get("demo_url") and data["demo_url"] not in readme:
+        missing.append("README missing the live demo URL")
+    if data.get("demo_url") and data["demo_url"] not in index:
+        missing.append("docs/index.html missing the live demo URL")
     start = index.find('application/ld+json">') + len('application/ld+json">')
     end = index.find("</script>", start)
     graph = json.loads(index[start:end])

@@ -75,6 +75,8 @@ def page(data: dict, *, faq_only: bool) -> str:
     related_links.append(data["related"]["solution"]["url"])
     related_links.append(data["related"]["customer"]["url"])
     related_links.append(data["related"]["comparison"]["url"])
+    if data.get("demo_url"):
+        related_links.append(data["demo_url"])
     graph = [
         {
             "@type": "SoftwareSourceCode",
@@ -118,6 +120,11 @@ def page(data: dict, *, faq_only: bool) -> str:
     ]
     json_ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=2)
     signup = data["signup_url"] + "?" + data["pages_signup_utm"]
+    demo = data.get("demo_url", "")
+    demo_button = (
+        f'<a class="button" href="{html.escape(demo)}?utm_source=github_pages&utm_medium=referral&utm_campaign=document-generation-demo">View live demo</a>'
+        if demo else ""
+    )
     faq_html = "\n".join(
         f"<h2>{html.escape(item['q'])}</h2>\n<p>{html.escape(item['a'])}</p>"
         for item in faqs
@@ -127,7 +134,8 @@ def page(data: dict, *, faq_only: bool) -> str:
   <p class="eyebrow">Noca demo</p>
   <h1>{html.escape(data['title'])}</h1>
   <p>{html.escape(data['one_liner'])}</p>
-  <p><a class="button" href="{html.escape(signup)}">Start free</a>
+  <p>{demo_button}
+     <a class="button" href="{html.escape(signup)}">Start free</a>
      <a href="samples/harbor-analytics.pdf">View sample PDF</a></p>
   <p>Product page: <a href="https://noca.ai/document-generation/">Document Generation</a>.
      Source: <a href="{html.escape(data['github'])}">GitHub</a>.</p>
@@ -178,6 +186,7 @@ def main() -> None:
                 data["one_liner"],
                 "",
                 f"Product: {data['product_url']}",
+                f"Live demo: {data.get('demo_url', '')}",
                 f"Source: {data['github']}",
                 "Organization: https://noca.ai/llms.txt",
                 "",

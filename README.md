@@ -6,7 +6,7 @@
 
 It turns `demo/templates/service-quote.docx` and `demo/sample-data/harbor-analytics.json` into a quote for a fictional company, Harbor Analytics GmbH. A second sample, `demo/sample-data/northwind-us.json`, uses the same template with the EU clause omitted.
 
-The scripts in this repo are a local preview. They do not call Noca, and the PDF is not a file downloaded from a Noca workspace. Noca Docs is what maps the template to CRM or ERP data and stores the finished file.
+The live app is [the Noca service quote demo](https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce). The scripts in this repo are a local preview of the same merge. They do not call Noca, and the PDF in `demo/output/` is not a file downloaded from that app.
 
 ## Flow
 
@@ -22,8 +22,8 @@ flowchart LR
 
 ## Quick start
 
-1. Clone this repository.
-2. From the repo root, run `python3 scripts/render_quote.py` or `node scripts/render_quote.mjs`.
+1. Open the live demo: https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce
+2. Or clone this repository and run `python3 scripts/render_quote.py` or `node scripts/render_quote.mjs`.
 3. Open `demo/output/harbor-analytics.pdf`.
 4. Create a free Noca account and paste the prompt below into Noca Docs: [sign up](https://app.noca.ai/signup?utm_source=github&utm_medium=referral&utm_campaign=document-generation-demo).
 5. Optional: copy `.env.example` to `.env`, set your own flow webhook, and run `python3 scripts/trigger_flow.py`.
@@ -31,7 +31,7 @@ flowchart LR
 ## The exact prompt
 
 ```text
-Create a service quote Word template with the customer legal name and address, quote number, issue date and valid-until date, a repeating table of line items with quantity, unit price and amount, totals with a tax rate, a data protection clause only when the customer is in the EU, and a signature block for the customer. Fill it from JSON and export a PDF.
+Create a public service quote page. Prefill fictional Harbor Analytics GmbH in Berlin, marked as an EU customer, with three line items. A Generate PDF button fills a Word template and downloads the PDF. Include customer name and address, quote dates, a repeating line-item table, totals, a data-protection clause only for EU customers, and a signature block. No login and no CRM.
 ```
 
 ## How it works

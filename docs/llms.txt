@@ -3,5 +3,6 @@
 Fill a Word quote template from JSON and write a PDF, including a repeating line-item table and a clause that appears only for EU customers.
 
 Product: https://noca.ai/document-generation/
+Live demo: https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce
 Source: https://github.com/diom-noca/document-generation-demo
 Organization: https://noca.ai/llms.txt
