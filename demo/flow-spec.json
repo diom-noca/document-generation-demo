@@ -1,0 +1,27 @@
+{
+  "kind": "noca-flow-spec",
+  "note": "A spec to rebuild in Noca. This is not an exported flow file.",
+  "name": "Generate service quote PDF",
+  "trigger": {
+    "type": "webhook",
+    "body": "demo/sample-data/harbor-analytics.json"
+  },
+  "steps": [
+    {
+      "name": "Receive quote payload",
+      "does": "Accept the JSON body from the webhook trigger."
+    },
+    {
+      "name": "Fill Word template",
+      "does": "Load demo/templates/service-quote.docx, merge scalar fields, repeat line_items, and keep the EU clause only when eu_customer is true."
+    },
+    {
+      "name": "Export PDF",
+      "does": "Write the finished quote as a PDF."
+    },
+    {
+      "name": "Optional e-signature and filing",
+      "does": "Send the PDF for signature, then file the signed PDF in Google Drive, Box, or the CRM record. Not exercised by the local script."
+    }
+  ]
+}

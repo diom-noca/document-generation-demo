@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generate a service quote PDF from a Word template</title>
+  <link rel="canonical" href="https://diom-noca.github.io/document-generation-demo/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Noca document generation demo",
+      "codeRepository": "https://github.com/diom-noca/document-generation-demo",
+      "programmingLanguage": [
+        "JavaScript",
+        "Python"
+      ],
+      "license": "https://opensource.org/licenses/MIT",
+      "author": {
+        "@id": "https://noca.ai/#organization"
+      },
+      "targetProduct": {
+        "@id": "https://noca.ai/#software"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I generate this quote from code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run python3 scripts/render_quote.py or node scripts/render_quote.mjs from the repo root. Both read demo/sample-data/harbor-analytics.json, fill demo/templates/service-quote.docx, and write a PDF to demo/output/. No Noca credential is required for that local preview."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I trigger document generation in Noca from code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Publish a Noca flow whose trigger is a webhook and whose document step fills this template. Put that public webhook URL in NOCA_FLOW_WEBHOOK_URL and run python3 scripts/trigger_flow.py or node scripts/trigger_flow.mjs. The script POSTs the sample JSON. It does not call a Noca MCP URL."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What merge-field syntax is in the Word template?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scalar values use {{field_name}}. The block between {{#each line_items}} and {{/each}} repeats once per array item. The block between {{#if eu_customer}} and {{/if}} is kept only when that value is true. Keep each marker inside a single Word run so the editor does not split it across tags."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do repeating line items work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "line_items is an array of description, quantity, and unit_price. The template has one table row inside the each-block. The render script copies that row per item and computes amount, subtotal, tax, and total from the lines and tax_rate. It does not trust precomputed totals in the JSON."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I include a clause only for some customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set eu_customer to true or false in the JSON. The data-protection paragraph sits in an if-block and is omitted when the flag is false. demo/sample-data/northwind-us.json is the same template with the clause left out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run this from Claude or ChatGPT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, through the Noca MCP Server, not by pasting a workspace URL into this repo. With document tools enabled, an assistant can instrument a Word template and run a published flow that generates the PDF. Assistant setup is documented on the Noca MCP Server page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no MCP URL in this repo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Noca MCP URL is private to one workspace. Committing one would expose that workspace. This repo uses a local renderer for the preview and an optional webhook variable you set in a gitignored .env file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the PDF be sent for e-signature after it is generated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Noca Document Generation can hand the PDF to Noca E-Signature and then file the signed PDF. This demo stops at the generated PDF so the merge is easy to inspect. Sending and filing the signed file is a separate demo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the local script call Noca?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It only shows the merge, with a Word template and JSON in and a PDF out. Noca Docs maps that template to live CRM or ERP data, applies your template logic, and stores the file. Treat the script as a fixture, not as the product API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I replace before using my own data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Replace the sample JSON, and keep the field names aligned with the template markers. Do not commit customer data, private webhook URLs, or MCP URLs. The companies, amounts, and addresses in this repo are fictional."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Generate a service quote PDF from a Word template",
+      "url": "https://diom-noca.github.io/document-generation-demo/",
+      "relatedLink": [
+        "https://noca.ai/document-generation/",
+        "https://noca.ai/prompt-to-doc/",
+        "https://noca.ai/e-signature/",
+        "https://noca.ai/mcp/document-generation/",
+        "https://noca.ai/solutions/quote-to-cash/",
+        "https://noca.ai/customers/rashi-foundation/",
+        "https://noca.ai/compare/noca-vs-pandadoc/"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Noca",
+          "item": "https://noca.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Document Generation",
+          "item": "https://noca.ai/document-generation/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Generate a service quote PDF from a Word template",
+          "item": "https://diom-noca.github.io/document-generation-demo/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    body { font: 16px/1.5 Georgia, serif; margin: 0; color: #1b1b1b; background: #f7f5f1; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { font-family: Helvetica, Arial, sans-serif; line-height: 1.2; }
+    h2 { font-family: Helvetica, Arial, sans-serif; font-size: 1.05rem; margin-top: 1.6rem; }
+    a { color: #1a4f8b; }
+    .button { display: inline-block; background: #1a4f8b; color: white; text-decoration: none; padding: 0.45rem 0.8rem; border-radius: 4px; margin-right: 0.8rem; }
+    .eyebrow { letter-spacing: 0.08em; text-transform: uppercase; font: 12px Helvetica, Arial, sans-serif; color: #666; }
+  </style>
+</head>
+<body>
+
+<main>
+  <p class="eyebrow">Noca demo</p>
+  <h1>Generate a service quote PDF from a Word template</h1>
+  <p>Fill a Word quote template from JSON and write a PDF, including a repeating line-item table and a clause that appears only for EU customers.</p>
+  <p><a class="button" href="https://app.noca.ai/signup?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=document-generation-demo">Start free</a>
+     <a href="samples/harbor-analytics.pdf">View sample PDF</a></p>
+  <p>Product page: <a href="https://noca.ai/document-generation/">Document Generation</a>.
+     Source: <a href="https://github.com/diom-noca/document-generation-demo">GitHub</a>.</p>
+  <h2>FAQ</h2>
+  <h2>How do I generate this quote from code?</h2>
+<p>Run python3 scripts/render_quote.py or node scripts/render_quote.mjs from the repo root. Both read demo/sample-data/harbor-analytics.json, fill demo/templates/service-quote.docx, and write a PDF to demo/output/. No Noca credential is required for that local preview.</p>
+<h2>How do I trigger document generation in Noca from code?</h2>
+<p>Publish a Noca flow whose trigger is a webhook and whose document step fills this template. Put that public webhook URL in NOCA_FLOW_WEBHOOK_URL and run python3 scripts/trigger_flow.py or node scripts/trigger_flow.mjs. The script POSTs the sample JSON. It does not call a Noca MCP URL.</p>
+<h2>What merge-field syntax is in the Word template?</h2>
+<p>Scalar values use {{field_name}}. The block between {{#each line_items}} and {{/each}} repeats once per array item. The block between {{#if eu_customer}} and {{/if}} is kept only when that value is true. Keep each marker inside a single Word run so the editor does not split it across tags.</p>
+<h2>How do repeating line items work?</h2>
+<p>line_items is an array of description, quantity, and unit_price. The template has one table row inside the each-block. The render script copies that row per item and computes amount, subtotal, tax, and total from the lines and tax_rate. It does not trust precomputed totals in the JSON.</p>
+<h2>How do I include a clause only for some customers?</h2>
+<p>Set eu_customer to true or false in the JSON. The data-protection paragraph sits in an if-block and is omitted when the flag is false. demo/sample-data/northwind-us.json is the same template with the clause left out.</p>
+<h2>Can I run this from Claude or ChatGPT?</h2>
+<p>Yes, through the Noca MCP Server, not by pasting a workspace URL into this repo. With document tools enabled, an assistant can instrument a Word template and run a published flow that generates the PDF. Assistant setup is documented on the Noca MCP Server page.</p>
+<h2>Why is there no MCP URL in this repo?</h2>
+<p>A Noca MCP URL is private to one workspace. Committing one would expose that workspace. This repo uses a local renderer for the preview and an optional webhook variable you set in a gitignored .env file.</p>
+<h2>Can the PDF be sent for e-signature after it is generated?</h2>
+<p>Yes. Noca Document Generation can hand the PDF to Noca E-Signature and then file the signed PDF. This demo stops at the generated PDF so the merge is easy to inspect. Sending and filing the signed file is a separate demo.</p>
+<h2>Does the local script call Noca?</h2>
+<p>No. It only shows the merge, with a Word template and JSON in and a PDF out. Noca Docs maps that template to live CRM or ERP data, applies your template logic, and stores the file. Treat the script as a fixture, not as the product API.</p>
+<h2>What should I replace before using my own data?</h2>
+<p>Replace the sample JSON, and keep the field names aligned with the template markers. Do not commit customer data, private webhook URLs, or MCP URLs. The companies, amounts, and addresses in this repo are fictional.</p>
+</main>
+
+</body>
+</html>

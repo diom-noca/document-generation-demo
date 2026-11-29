@@ -1,0 +1,1 @@
+Create a service quote Word template with the customer legal name and address, quote number, issue date and valid-until date, a repeating table of line items with quantity, unit price and amount, totals with a tax rate, a data protection clause only when the customer is in the EU, and a signature block for the customer. Fill it from JSON and export a PDF.

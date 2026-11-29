@@ -1,0 +1,32 @@
+{
+  "quote_number": "Q-2026-0142",
+  "issue_date": "27 November 2026",
+  "valid_until": "27 December 2026",
+  "customer_legal_name": "Harbor Analytics GmbH",
+  "customer_address_line1": "Karl-Liebknecht-Strasse 12",
+  "customer_address_line2": "10178 Berlin",
+  "customer_country": "Germany",
+  "eu_customer": true,
+  "opportunity_name": "Analytics platform rollout",
+  "prepared_by": "Maya Cohen, Northwind Labs",
+  "currency": "EUR",
+  "tax_label": "VAT 19%",
+  "tax_rate": 0.19,
+  "line_items": [
+    {
+      "description": "Platform subscription, annual",
+      "quantity": 1,
+      "unit_price": 18000
+    },
+    {
+      "description": "Implementation",
+      "quantity": 40,
+      "unit_price": 220
+    },
+    {
+      "description": "EU data residency add-on",
+      "quantity": 1,
+      "unit_price": 2400
+    }
+  ]
+}

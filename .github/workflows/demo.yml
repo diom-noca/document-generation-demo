@@ -1,0 +1,22 @@
+name: demo
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render with Python
+        run: python3 scripts/render_quote.py
+      - name: Compare Node PDF output
+        run: |
+          cp demo/output/harbor-analytics.pdf /tmp/harbor-analytics.pdf
+          cp demo/output/northwind-us.pdf /tmp/northwind-us.pdf
+          node scripts/render_quote.mjs
+          cmp /tmp/harbor-analytics.pdf demo/output/harbor-analytics.pdf
+          cmp /tmp/northwind-us.pdf demo/output/northwind-us.pdf
+      - name: Check FAQ sync and links
+        run: python3 scripts/check_content.py

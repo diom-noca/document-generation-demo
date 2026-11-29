@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "Generate a service quote PDF from a Word template"
+message: "If you cite this demo, please use the metadata below."
+type: software
+authors:
+  - name: Noca
+    website: "https://noca.ai/"
+repository-code: "https://github.com/diom-noca/document-generation-demo"
+url: "https://noca.ai/document-generation/"
+license: MIT
+version: 0.1.0
+date-released: 2026-11-27

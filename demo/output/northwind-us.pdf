@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1774 >>
+stream
+0.102 0.227 0.361 rg
+0 760 595 82 re f
+1 1 1 rg
+BT /F2 11 Tf 40 808 Td (NORTHWIND LABS) Tj ET
+BT /F2 22 Tf 40 778 Td (Service quote) Tj ET
+BT /F1 11 Tf 360 800 Td (Q-2026-0148) Tj ET
+BT /F1 10 Tf 360 784 Td (Issued 27 November 2026) Tj ET
+0 0 0 rg
+BT /F2 11 Tf 40 724 Td (Prepared for) Tj ET
+BT /F2 13 Tf 40 704 Td (Northwind Retail Inc.) Tj ET
+BT /F1 11 Tf 40 686 Td (400 Market Street) Tj ET
+BT /F1 11 Tf 40 670 Td (San Francisco, CA 94105) Tj ET
+BT /F1 11 Tf 40 654 Td (United States) Tj ET
+BT /F1 11 Tf 40 628 Td (Opportunity: Store analytics pilot) Tj ET
+BT /F1 11 Tf 40 612 Td (Prepared by: Maya Cohen, Northwind Labs) Tj ET
+BT /F1 11 Tf 40 596 Td (Valid until 27 December 2026) Tj ET
+0.102 0.227 0.361 rg
+40 560 515 22 re f
+1 1 1 rg
+BT /F2 10 Tf 48 567 Td (Description) Tj ET
+BT /F2 10 Tf 300 567 Td (Qty) Tj ET
+BT /F2 10 Tf 360 567 Td (Unit price) Tj ET
+BT /F2 10 Tf 470 567 Td (Amount) Tj ET
+0.95 0.96 0.97 rg
+40 532 515 20 re f
+0 0 0 rg
+BT /F1 10 Tf 48 538 Td (Platform subscription, annual) Tj ET
+BT /F1 10 Tf 300 538 Td (1) Tj ET
+BT /F1 10 Tf 360 538 Td (USD 18,000.00) Tj ET
+BT /F1 10 Tf 470 538 Td (USD 18,000.00) Tj ET
+0 0 0 rg
+BT /F1 10 Tf 48 518 Td (Implementation) Tj ET
+BT /F1 10 Tf 300 518 Td (20) Tj ET
+BT /F1 10 Tf 360 518 Td (USD 220.00) Tj ET
+BT /F1 10 Tf 470 518 Td (USD 4,400.00) Tj ET
+BT /F1 11 Tf 340 482 Td (Subtotal USD 22,400.00) Tj ET
+BT /F1 11 Tf 340 466 Td (Tax USD 0.00) Tj ET
+BT /F2 12 Tf 340 448 Td (Total USD 22,400.00) Tj ET
+BT /F1 11 Tf 40 418 Td (Customer signature ______________________________) Tj ET
+BT /F1 11 Tf 40 398 Td (Name and date ______________________________) Tj ET
+0.4 0.4 0.4 rg
+BT /F1 8 Tf 40 36 Td (Sample preview rendered by this repo from the merged fields. Fictional data. Not a file downloaded from Noca.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002077 00000 n 
+0000002147 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+2222
+%%EOF

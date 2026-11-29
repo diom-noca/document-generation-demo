@@ -1,0 +1,27 @@
+{
+  "quote_number": "Q-2026-0148",
+  "issue_date": "27 November 2026",
+  "valid_until": "27 December 2026",
+  "customer_legal_name": "Northwind Retail Inc.",
+  "customer_address_line1": "400 Market Street",
+  "customer_address_line2": "San Francisco, CA 94105",
+  "customer_country": "United States",
+  "eu_customer": false,
+  "opportunity_name": "Store analytics pilot",
+  "prepared_by": "Maya Cohen, Northwind Labs",
+  "currency": "USD",
+  "tax_label": "Tax",
+  "tax_rate": 0,
+  "line_items": [
+    {
+      "description": "Platform subscription, annual",
+      "quantity": 1,
+      "unit_price": 18000
+    },
+    {
+      "description": "Implementation",
+      "quantity": 20,
+      "unit_price": 220
+    }
+  ]
+}

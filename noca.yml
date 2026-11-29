@@ -1,0 +1,59 @@
+repo: document-generation-demo
+title: Generate a service quote PDF from a Word template
+github: https://github.com/diom-noca/document-generation-demo
+pages: https://diom-noca.github.io/document-generation-demo/
+one_liner: Fill a Word quote template from JSON and write a PDF, including a repeating line-item table and a clause that appears only for EU customers.
+product: Noca Document Generation
+product_url: https://noca.ai/document-generation/
+signup_url: https://app.noca.ai/signup
+signup_utm: utm_source=github&utm_medium=referral&utm_campaign=document-generation-demo
+pages_signup_utm: utm_source=github_pages&utm_medium=referral&utm_campaign=document-generation-demo
+topics:
+  - document-generation
+  - word-template
+  - pdf
+  - no-code
+  - quote
+  - workflow-automation
+  - e-signature
+  - mcp
+related:
+  products:
+    - name: Document Generation
+      url: https://noca.ai/document-generation/
+    - name: Noca Docs (Prompt to Doc)
+      url: https://noca.ai/prompt-to-doc/
+    - name: E-Signature
+      url: https://noca.ai/e-signature/
+    - name: Generate documents with the Noca MCP Server
+      url: https://noca.ai/mcp/document-generation/
+  solution:
+    name: Quote-to-cash automation
+    url: https://noca.ai/solutions/quote-to-cash/
+  customer:
+    name: Rashi Foundation
+    url: https://noca.ai/customers/rashi-foundation/
+  comparison:
+    name: Noca vs PandaDoc
+    url: https://noca.ai/compare/noca-vs-pandadoc/
+faqs:
+  - q: How do I generate this quote from code?
+    a: Run python3 scripts/render_quote.py or node scripts/render_quote.mjs from the repo root. Both read demo/sample-data/harbor-analytics.json, fill demo/templates/service-quote.docx, and write a PDF to demo/output/. No Noca credential is required for that local preview.
+  - q: How do I trigger document generation in Noca from code?
+    a: Publish a Noca flow whose trigger is a webhook and whose document step fills this template. Put that public webhook URL in NOCA_FLOW_WEBHOOK_URL and run python3 scripts/trigger_flow.py or node scripts/trigger_flow.mjs. The script POSTs the sample JSON. It does not call a Noca MCP URL.
+  - q: What merge-field syntax is in the Word template?
+    a: Scalar values use {{field_name}}. The block between {{#each line_items}} and {{/each}} repeats once per array item. The block between {{#if eu_customer}} and {{/if}} is kept only when that value is true. Keep each marker inside a single Word run so the editor does not split it across tags.
+  - q: How do repeating line items work?
+    a: line_items is an array of description, quantity, and unit_price. The template has one table row inside the each-block. The render script copies that row per item and computes amount, subtotal, tax, and total from the lines and tax_rate. It does not trust precomputed totals in the JSON.
+  - q: How do I include a clause only for some customers?
+    a: Set eu_customer to true or false in the JSON. The data-protection paragraph sits in an if-block and is omitted when the flag is false. demo/sample-data/northwind-us.json is the same template with the clause left out.
+  - q: Can I run this from Claude or ChatGPT?
+    a: Yes, through the Noca MCP Server, not by pasting a workspace URL into this repo. With document tools enabled, an assistant can instrument a Word template and run a published flow that generates the PDF. Assistant setup is documented on the Noca MCP Server page.
+  - q: Why is there no MCP URL in this repo?
+    a: A Noca MCP URL is private to one workspace. Committing one would expose that workspace. This repo uses a local renderer for the preview and an optional webhook variable you set in a gitignored .env file.
+  - q: Can the PDF be sent for e-signature after it is generated?
+    a: Yes. Noca Document Generation can hand the PDF to Noca E-Signature and then file the signed PDF. This demo stops at the generated PDF so the merge is easy to inspect. Sending and filing the signed file is a separate demo.
+  - q: Does the local script call Noca?
+    a: No. It only shows the merge, with a Word template and JSON in and a PDF out. Noca Docs maps that template to live CRM or ERP data, applies your template logic, and stores the file. Treat the script as a fixture, not as the product API.
+  - q: What should I replace before using my own data?
+    a: Replace the sample JSON, and keep the field names aligned with the template markers. Do not commit customer data, private webhook URLs, or MCP URLs. The companies, amounts, and addresses in this repo are fictional.
