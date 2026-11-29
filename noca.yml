@@ -5,7 +5,7 @@ pages: https://diom-noca.github.io/document-generation-demo/
 one_liner: Fill a Word quote template from JSON and write a PDF, including a repeating line-item table and a clause that appears only for EU customers.
 product: Noca Document Generation
 product_url: https://noca.ai/document-generation/
-demo_url: https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce
+demo_url: https://app.noca.ai/web/view/2e32b01bb6a1c2708c3f1644b38af87d66fc0c2301de6b82604ad73e2fdc59d42abb658b424ea91393f826700b562b6f041e8b375d4e9d869bff2e66
 signup_url: https://app.noca.ai/signup
 signup_utm: utm_source=github&utm_medium=referral&utm_campaign=document-generation-demo
 pages_signup_utm: utm_source=github_pages&utm_medium=referral&utm_campaign=document-generation-demo

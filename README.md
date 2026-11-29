@@ -6,7 +6,7 @@
 
 It turns `demo/templates/service-quote.docx` and `demo/sample-data/harbor-analytics.json` into a quote for a fictional company, Harbor Analytics GmbH. A second sample, `demo/sample-data/northwind-us.json`, uses the same template with the EU clause omitted.
 
-The live app is [the Noca service quote demo](https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce). The scripts in this repo are a local preview of the same merge. They do not call Noca, and the PDF in `demo/output/` is not a file downloaded from that app.
+The live app is [the Noca service quote demo](https://app.noca.ai/web/view/2e32b01bb6a1c2708c3f1644b38af87d66fc0c2301de6b82604ad73e2fdc59d42abb658b424ea91393f826700b562b6f041e8b375d4e9d869bff2e66). The scripts in this repo are a local preview of the same merge. They do not call Noca, and the PDF in `demo/output/` is not a file downloaded from that app.
 
 ## Flow
 
@@ -22,7 +22,7 @@ flowchart LR
 
 ## Quick start
 
-1. Open the live demo: https://app.noca.ai/web/preview/app/6b0bbee48ca038da65ccd6ce
+1. Open the live demo: https://app.noca.ai/web/view/2e32b01bb6a1c2708c3f1644b38af87d66fc0c2301de6b82604ad73e2fdc59d42abb658b424ea91393f826700b562b6f041e8b375d4e9d869bff2e66
 2. Or clone this repository and run `python3 scripts/render_quote.py` or `node scripts/render_quote.mjs`.
 3. Open `demo/output/harbor-analytics.pdf`.
 4. Create a free Noca account and paste the prompt below into Noca Docs: [sign up](https://app.noca.ai/signup?utm_source=github&utm_medium=referral&utm_campaign=document-generation-demo).
