@@ -135,8 +135,7 @@ def page(data: dict, *, faq_only: bool) -> str:
   <h1>{html.escape(data['title'])}</h1>
   <p>{html.escape(data['one_liner'])}</p>
   <p>{demo_button}
-     <a class="button" href="{html.escape(signup)}">Start free</a>
-     <a href="samples/harbor-analytics.pdf">View sample PDF</a></p>
+     <a class="button" href="{html.escape(signup)}">Start free</a></p>
   <p>Product page: <a href="https://noca.ai/document-generation/">Document Generation</a>.
      Source: <a href="{html.escape(data['github'])}">GitHub</a>.</p>
   <h2>FAQ</h2>
